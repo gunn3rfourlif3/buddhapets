@@ -34,7 +34,12 @@ export type ArtKey =
 /** The slot a product fills in a ritual — drives the Ritual Builder. */
 export type RitualRole = "comfort" | "enrichment" | "finishing";
 
-export type CollectionSlug = "calm-comfort" | "slow-living" | "zen-home" | "together";
+export type CollectionSlug =
+  | "calm-comfort"
+  | "slow-living"
+  | "zen-home"
+  | "together"
+  | "quiet-hours";
 
 export type Product = {
   slug: string;
@@ -94,6 +99,15 @@ export const collections: {
     intro:
       "Calm is shared. These are made to be used at the same time — your wind-down and theirs, in the same room, on the same schedule.",
     tile: "rose",
+  },
+  {
+    slug: "quiet-hours",
+    name: "Quiet Hours",
+    blurb: "Felt caves · puzzle feeders · feeding stands",
+    intro:
+      "The last hour of the day, furnished. A place to withdraw into, something absorbing to finish, and a steady spot to eat from — chosen to be used in that order, in the same corner of the room, at the same time each evening. Pieces rather than gadgets: nothing here plugs in, and nothing asks your pet to be braver than they are.",
+    tile: "lavender",
+    badge: "New",
   },
 ];
 
@@ -294,6 +308,51 @@ export const products: Product[] = [
     art: "starter-kit",
     tile: "peach",
     delivery: "Estimated 15–22 days to South Africa — shipped from our supplier, cleared through SARS",
+  },
+
+  // --- Quiet Hours ---
+  // Priced off confirmed CJ landed cost (unit + cheapest CN→ZA freight, ZAR at 16.1).
+  // See Docs/Sourcing - CJ results item 1.md. Freight is 80%+ of landed cost on this
+  // catalogue, so these prices are set by the shipment, not by the unit.
+  {
+    slug: "low-light-felt-cave",
+    name: "Low Light Felt Cave",
+    price: 799,
+    blurb: "An enclosed hollow a cat can vanish into.",
+    description:
+      "Pressed felt, moulded into a dome that holds its own shape — so the walls stay up when a cat leans on them, and the inside stays dim. Cats choose enclosed, load-bearing spaces over open ones, and this is a better offer than the back of a wardrobe. Pressed felt, not wool: it looks the part without pretending to be something it isn't. In muted grey.",
+    collection: "quiet-hours",
+    role: "comfort",
+    art: "cave-bed",
+    tile: "lavender",
+    badge: "New",
+    delivery: "Estimated 12–50 days to South Africa — our supplier's quoted window for this parcel, cleared through SARS",
+  },
+  {
+    slug: "quiet-work-puzzle-feeder",
+    name: "Quiet Work Puzzle Feeder",
+    price: 799,
+    blurb: "Sliding wooden blocks that hide dinner.",
+    description:
+      "Solid wood with sliding covers over shallow wells — nose the block aside, find the kibble, move on to the next. It takes a dog ten or fifteen minutes of close attention instead of ninety seconds of gulping, and the attention is the point. Sanded edges, no small parts to come loose, and it looks like something that lives in the room rather than in a toy basket.",
+    collection: "quiet-hours",
+    role: "enrichment",
+    art: "slow-feeder",
+    tile: "lemon",
+    delivery: "Estimated 12–50 days to South Africa — our supplier's quoted window for this parcel, cleared through SARS",
+  },
+  {
+    slug: "level-ground-feeding-stand",
+    name: "Level Ground Feeding Stand",
+    price: 1299,
+    blurb: "Ceramic bowls, raised on a bamboo frame.",
+    description:
+      "A bamboo frame that lifts two removable ceramic bowls off the floor and holds them still. Nothing skids, nothing clatters across the tiles, and a pet that doesn't have to brace against a moving bowl eats more slowly. Bowls lift out for washing; the frame is the piece you'll still want on show in a year.",
+    collection: "quiet-hours",
+    role: "finishing",
+    art: "bowl-set",
+    tile: "mint",
+    delivery: "Estimated 12–50 days to South Africa — our supplier's quoted window for this parcel, cleared through SARS",
   },
 ];
 

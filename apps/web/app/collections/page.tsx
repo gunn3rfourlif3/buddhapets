@@ -13,7 +13,7 @@ import { collectionPhotos } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Four paths to a calmer home: comfort, slow living, a zen home, and rituals you and your pet share.",
+    "Five paths to a calmer home: comfort, slow living, a zen home, quiet hours, and rituals you and your pet share.",
 };
 
 export default function CollectionsPage() {
@@ -24,7 +24,7 @@ export default function CollectionsPage() {
         <PageHero
           eyebrow="Shop by ritual"
           icon={<Paw size={14} />}
-          title={<>Four paths to a <span className="accent-gold">calmer</span> home</>}
+          title={<>Five paths to a <span className="accent-gold">calmer</span> home</>}
         >
           We group by what a product does in a routine, not by what shelf it would sit on in a pet
           shop.

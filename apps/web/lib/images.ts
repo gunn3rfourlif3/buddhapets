@@ -37,6 +37,7 @@ export const collectionPhotos: Record<string, Photo> = {
   "slow-living": null,
   "zen-home": null,
   together: null,
+  "quiet-hours": null,
 };
 
 /** Keyed by product slug. Replaced by Woo/CJ imagery once the catalogue is live. */

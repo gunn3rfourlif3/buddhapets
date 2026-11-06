@@ -594,6 +594,7 @@ export const collectionArt: Record<string, (p: Props) => React.ReactElement> = {
   "slow-living": SnuffleMat,
   "zen-home": Fountain,
   together: DogAndCat,
+  "quiet-hours": CaveBed,
 };
 
 /** Products borrow a drawing by art key, so several can share one illustration. */

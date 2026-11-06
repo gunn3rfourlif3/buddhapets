@@ -16,7 +16,7 @@ export function Rituals() {
           Our pet <span className="accent">serenity</span> rituals
         </SectionHeading>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {collections.map((c) => (
             <Link
               key={c.slug}
