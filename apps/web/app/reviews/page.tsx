@@ -39,7 +39,7 @@ const promises = [
   {
     icon: <Clock size={18} />,
     title: "We ask after it arrives, not after you pay",
-    body: "Our stock ships from a supplier and takes 12–25 days to reach a South African address. The review request goes out a week after delivery, when you have actually used the thing.",
+    body: "Our stock ships from a supplier and the courier quotes 12–50 days to a South African address. The review request goes out a week after delivery, when you have actually used the thing.",
   },
   {
     icon: <CheckDot size={18} />,

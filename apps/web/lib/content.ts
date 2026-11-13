@@ -41,6 +41,21 @@ export type CollectionSlug =
   | "together"
   | "quiet-hours";
 
+/**
+ * The delivery window, in one place.
+ *
+ * Every product carried a different estimate taken from a supplier matrix that
+ * was never confirmed - 12-18, 15-22, 15-25, 18-28 days. CJ's own freight API
+ * quotes 12-50 days to a South African address on the carrier we actually use
+ * (CJPacket Eub). Fourteen flattering numbers and three honest ones on the same
+ * site is worse than either, so there is now one number, sourced from the
+ * carrier, and changing carrier is a one-line edit here.
+ *
+ * See Docs/Sourcing - CJ results item 1.md for the quotes.
+ */
+export const DELIVERY_ESTIMATE =
+  "Estimated 12\u201350 days to South Africa \u2014 our supplier's quoted window, cleared through SARS";
+
 export type Product = {
   slug: string;
   name: string;
@@ -126,7 +141,7 @@ export const products: Product[] = [
     tile: "lavender",
     badge: "Bestseller",
     featured: true,
-    delivery: "Estimated 15–25 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "quiet-hours-cave-bed",
@@ -139,7 +154,7 @@ export const products: Product[] = [
     role: "comfort",
     art: "cave-bed",
     tile: "sky",
-    delivery: "Estimated 15–25 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "steady-hold-calming-vest",
@@ -152,7 +167,7 @@ export const products: Product[] = [
     role: "finishing",
     art: "vest",
     tile: "rose",
-    delivery: "Estimated 12–18 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 
   {
@@ -166,7 +181,7 @@ export const products: Product[] = [
     role: "comfort",
     art: "heartbeat",
     tile: "peach",
-    delivery: "Estimated 15–22 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 
   // --- Slow Living ---
@@ -182,7 +197,7 @@ export const products: Product[] = [
     art: "mat",
     tile: "lemon",
     featured: true,
-    delivery: "Estimated 12–18 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "still-water-lick-mat",
@@ -195,7 +210,7 @@ export const products: Product[] = [
     role: "finishing",
     art: "lick-mat",
     tile: "mint",
-    delivery: "Estimated 12–18 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "meander-slow-feeder-bowl",
@@ -208,7 +223,7 @@ export const products: Product[] = [
     role: "enrichment",
     art: "slow-feeder",
     tile: "peach",
-    delivery: "Estimated 12–18 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 
   {
@@ -222,7 +237,7 @@ export const products: Product[] = [
     role: "enrichment",
     art: "stuffable-chew",
     tile: "sky",
-    delivery: "Estimated 12–18 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 
   // --- Zen Home ---
@@ -238,7 +253,7 @@ export const products: Product[] = [
     art: "fountain",
     tile: "mint",
     featured: true,
-    delivery: "Estimated 15–22 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "stoneware-calm-bowl-set",
@@ -251,7 +266,7 @@ export const products: Product[] = [
     role: "finishing",
     art: "bowl-set",
     tile: "sky",
-    delivery: "Estimated 15–25 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "enso-garden-scratcher",
@@ -264,7 +279,7 @@ export const products: Product[] = [
     role: "enrichment",
     art: "scratcher",
     tile: "peach",
-    delivery: "Estimated 15–22 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 
   // --- Together ---
@@ -281,7 +296,7 @@ export const products: Product[] = [
     tile: "rose",
     badge: "Bestseller",
     featured: true,
-    delivery: "Estimated 18–28 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "shared-calm-mat-set",
@@ -294,7 +309,7 @@ export const products: Product[] = [
     role: "comfort",
     art: "mat-set",
     tile: "lavender",
-    delivery: "Estimated 15–22 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "evening-ritual-starter-kit",
@@ -307,7 +322,7 @@ export const products: Product[] = [
     role: "enrichment",
     art: "starter-kit",
     tile: "peach",
-    delivery: "Estimated 15–22 days to South Africa — shipped from our supplier, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 
   // --- Quiet Hours ---
@@ -326,7 +341,7 @@ export const products: Product[] = [
     art: "cave-bed",
     tile: "lavender",
     badge: "New",
-    delivery: "Estimated 12–50 days to South Africa — our supplier's quoted window for this parcel, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "quiet-work-puzzle-feeder",
@@ -339,7 +354,7 @@ export const products: Product[] = [
     role: "enrichment",
     art: "slow-feeder",
     tile: "lemon",
-    delivery: "Estimated 12–50 days to South Africa — our supplier's quoted window for this parcel, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
   {
     slug: "level-ground-feeding-stand",
@@ -352,7 +367,7 @@ export const products: Product[] = [
     role: "finishing",
     art: "bowl-set",
     tile: "mint",
-    delivery: "Estimated 12–50 days to South Africa — our supplier's quoted window for this parcel, cleared through SARS",
+    delivery: DELIVERY_ESTIMATE,
   },
 ];
 
@@ -402,11 +417,11 @@ export const promises = [
 export const faqs = [
   {
     q: "How fast is shipping?",
-    a: "Most orders ship from US or EU warehouses and arrive in 3–7 business days. Every product page shows an honest delivery estimate before you buy.",
+    a: "Everything ships from our supplier’s warehouse abroad, so a South African address takes 12–50 days. That is the courier’s own quoted window. Every product page repeats it before you buy.",
   },
   {
     q: "How does the 60-Day Happy Pet Guarantee work?",
-    a: "Try anything for sixty days. If your pet doesn't settle, tell us and we'll make it right — a replacement, a different ritual, or your money back.",
+    a: "Try anything for sixty days from the day it arrives — not the day you order, which matters when shipping can take seven weeks. If your pet doesn’t settle, tell us and we’ll make it right: a replacement, a different ritual, or your money back.",
   },
   {
     q: "Are ZenChews safe for every dog?",
@@ -431,7 +446,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     items: [
       {
         q: "How fast is shipping?",
-        a: "Most orders ship from US or EU warehouses and arrive in 3–7 business days. A few pieces ship from further afield and take 5–10. Every product page shows its own estimate before you buy — we would rather tell you up front than apologise later.",
+        a: "Everything ships from our supplier’s warehouse abroad. The courier quotes 12–50 days to a South African address, and that is the number we show you. It is a wide range, and we would rather print the whole of it than a flattering average — we have not been trading long enough to know where in that range a typical parcel lands, and we are not going to guess in our own favour. Your sixty days under the guarantee start the day it arrives, not the day you order.",
       },
       {
         q: "Do you ship internationally?",
@@ -443,7 +458,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
       },
       {
         q: "My order arrived in separate parcels — is that right?",
-        a: "Probably, yes. Items ship from the warehouse closest to stock, so a ritual set can arrive over a few days. Each parcel gets its own tracking link.",
+        a: "Possibly. Items are picked from whichever warehouse holds stock, so a ritual set can arrive as more than one parcel, days apart. Each parcel gets its own tracking link.",
       },
     ],
   },
@@ -452,7 +467,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     items: [
       {
         q: "How does the 60-Day Happy Pet Guarantee work?",
-        a: "Try anything for sixty days. If your pet doesn't settle, email us and we'll make it right — a replacement, a different ritual, or your money back. You don't need to photograph a chewed bed to prove it.",
+        a: "Try anything for sixty days from the day it arrives — not the day you order, which matters when shipping can take seven weeks. If your pet doesn’t settle, tell us and we’ll make it right: a replacement, a different ritual, or your money back. You don’t need to photograph a chewed bed to prove it.",
       },
       {
         q: "What if something arrives damaged?",
