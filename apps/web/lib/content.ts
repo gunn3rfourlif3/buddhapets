@@ -59,7 +59,11 @@ export const DELIVERY_ESTIMATE =
 export type Product = {
   slug: string;
   name: string;
-  /** Price in USD. Strings so the designed catalogue reads exactly as displayed. */
+  /**
+   * Price in ZAR, whole rand. ZAR is the base and the only currency the
+   * customer is actually charged (lib/currency.ts); every other currency on
+   * the site is a read-only conversion. `<Price zar={product.price} />`.
+   */
   price: number;
   blurb: string;
   /** Longer copy for the product page. */
@@ -335,7 +339,7 @@ export const products: Product[] = [
     price: 799,
     blurb: "An enclosed hollow a cat can vanish into.",
     description:
-      "Pressed felt, moulded into a dome that holds its own shape — so the walls stay up when a cat leans on them, and the inside stays dim. Cats choose enclosed, load-bearing spaces over open ones, and this is a better offer than the back of a wardrobe. Pressed felt, not wool: it looks the part without pretending to be something it isn't. In muted grey.",
+      "Pressed felt, moulded into a ring that holds its own shape — so the walls stay up when a cat leans on them, and the inside stays dim. Cats choose enclosed, load-bearing spaces over open ones, and this is a better offer than the back of a wardrobe. Pressed felt, not wool: it looks the part without pretending to be something it isn't. In muted grey.",
     collection: "quiet-hours",
     role: "comfort",
     art: "cave-bed",
@@ -349,7 +353,7 @@ export const products: Product[] = [
     price: 799,
     blurb: "Sliding wooden blocks that hide dinner.",
     description:
-      "Solid wood with sliding covers over shallow wells — nose the block aside, find the kibble, move on to the next. It takes a dog ten or fifteen minutes of close attention instead of ninety seconds of gulping, and the attention is the point. Sanded edges, no small parts to come loose, and it looks like something that lives in the room rather than in a toy basket.",
+      "A wooden tray with sliding covers over shallow wells — nose the block aside, find the kibble, move on to the next. It takes a dog ten or fifteen minutes of close attention instead of ninety seconds of gulping, and the attention is the point. It looks like something that lives in the room rather than in a toy basket.",
     collection: "quiet-hours",
     role: "enrichment",
     art: "slow-feeder",
@@ -360,9 +364,9 @@ export const products: Product[] = [
     slug: "level-ground-feeding-stand",
     name: "Level Ground Feeding Stand",
     price: 1299,
-    blurb: "Ceramic bowls, raised on a bamboo frame.",
+    blurb: "Ceramic bowls, raised on a wooden frame.",
     description:
-      "A bamboo frame that lifts two removable ceramic bowls off the floor and holds them still. Nothing skids, nothing clatters across the tiles, and a pet that doesn't have to brace against a moving bowl eats more slowly. Bowls lift out for washing; the frame is the piece you'll still want on show in a year.",
+      "A wooden frame that lifts two removable ceramic bowls off the floor and holds them still. Nothing skids, nothing clatters across the tiles, and a pet that doesn't have to brace against a moving bowl eats more slowly. Bowls lift out for washing; the frame is the piece you'll still want on show in a year.",
     collection: "quiet-hours",
     role: "finishing",
     art: "bowl-set",

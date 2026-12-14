@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Figure } from "@/components/ui/Figure";
 import { Bag } from "@/components/ui/icons";
@@ -19,11 +20,11 @@ export function Products() {
         </SectionHeading>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredProducts.map((p) => (
+          {featuredProducts.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 70} className="h-full">
             <Link
-              key={p.slug}
               href={`/shop/${p.slug}`}
-              className="group relative flex flex-col gap-4 rounded-card border border-line bg-white p-3.5 pb-6 shadow-soft transition-shadow duration-300 hover:shadow-lifted"
+              className="group relative flex h-full flex-col gap-4 rounded-card border border-line bg-white p-3.5 pb-6 shadow-soft transition-shadow duration-300 hover:shadow-lifted"
             >
               {p.badge && (
                 <span className="absolute left-6 top-6 z-10 rounded-full bg-rose px-3 py-1 text-[10.5px] font-semibold text-white">
@@ -42,6 +43,7 @@ export function Products() {
                 <Price zar={p.price} className="font-display text-xl text-violet" />
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
 

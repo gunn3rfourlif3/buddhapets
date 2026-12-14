@@ -64,6 +64,16 @@
   --shadow-violet: 0 8px 20px rgb(91 67 151 / 0.28);
   --shadow-rose: 0 12px 30px rgb(222 84 147 / 0.4);
 
+  /* --- Motion ---
+     One easing curve for the whole site. It decelerates hard at the end, so
+     things arrive and settle rather than stopping dead: the visual equivalent
+     of an animal lying down, which is the only thing this brand animates. */
+  --ease-settle: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --ease-breathe: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-quick: 220ms;
+  --duration-settle: 620ms;
+  --duration-breathe: 5200ms;
+
   /* --- Section rhythm --- */
   --spacing-section: 6.875rem;  /* 110px vertical padding */
   --spacing-gutter: 6.25rem;    /* 100px horizontal gutter */
@@ -127,4 +137,99 @@
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   --------------------------------------------------------------------------
+   The brief was "alive, not loud". Everything here is slow, eased and small:
+   nothing bounces, nothing spins, nothing demands attention. A page should
+   feel like it is breathing, not performing.
+
+   Every animation below is wrapped so that it simply does not happen when the
+   visitor has asked their system for reduced motion. That is not a courtesy —
+   for a share of people motion is nausea or a migraine, and a shop selling
+   calm has no business making anyone feel worse.
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  /* Scroll reveal. The element starts shifted and transparent; <Reveal> adds
+     data-shown once it has entered the viewport. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity var(--duration-settle) var(--ease-settle),
+      transform var(--duration-settle) var(--ease-settle);
+  }
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* A slow in-and-out, for anything that should look like it is resting
+     rather than waiting. Deliberately long enough that you notice it only
+     if you stop and look. */
+  .breathe {
+    animation: breathe var(--duration-breathe) var(--ease-breathe) infinite;
+  }
+
+  /* Press feedback. Pairs with a scale-down on :active for anything clickable
+     that should feel physical. */
+  .press {
+    transition: transform var(--duration-quick) var(--ease-settle);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+
+  /* The ensō draws itself. The stroke is dashed to its own length and the
+     offset animates to zero, so the circle appears to be brushed in one go. */
+  .enso-draw {
+    stroke-dasharray: var(--enso-len, 452);
+    stroke-dashoffset: var(--enso-len, 452);
+    transition: stroke-dashoffset 1800ms var(--ease-settle);
+  }
+  [data-shown="true"] .enso-draw,
+  .enso-draw[data-shown="true"] {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.08); }
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(6px, -8px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Reduced motion: hold the finished state, run nothing.
+   Note this comes after the keyframes on purpose — the earlier rule in this
+   file crushes durations, and this one makes sure a revealed element is
+   actually visible rather than stuck mid-transition at opacity 0. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .enso-draw {
+    stroke-dashoffset: 0;
+  }
+  .breathe,
+  .press {
+    animation: none;
+  }
 }

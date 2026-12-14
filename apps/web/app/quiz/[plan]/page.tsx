@@ -6,6 +6,7 @@ import { Footer } from "@/components/sections/Footer";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RitualDiary } from "@/components/rituals/RitualDiary";
+import { ShareCard } from "@/components/quiz/ShareCard";
 import { Figure } from "@/components/ui/Figure";
 import { artByKey } from "@/components/ui/illustrations";
 import { Enso, Shield } from "@/components/ui/icons";
@@ -13,6 +14,9 @@ import { Price } from "@/components/ui/Price";
 import { BUNDLE_DISCOUNT, formatPrice, productBySlug, tileClass } from "@/lib/content";
 import { productPhotos } from "@/lib/images";
 import { isPlanSlug, planList, plans, scoreBand } from "@/lib/quiz";
+
+/** Absolute, because a shared link has to work outside this origin. */
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://buddhapets.co.za";
 
 type Params = { plan: string };
 type Search = { score?: string };
@@ -97,6 +101,17 @@ export default async function ZenPlanPage({
         <section className="mx-auto max-w-[720px] px-6 py-20 text-center">
           <p className="text-[17px] leading-[1.85] text-body">{plan.intro}</p>
           {band && <p className="mt-6 text-[15px] italic text-muted">{band.note}</p>}
+        </section>
+
+        {/* The shareable card. Every plan is already a static page with its own
+            metadata, so a shared link opens the real result rather than a
+            screenshot of someone else's. */}
+        <section className="mx-auto max-w-[720px] px-6 pb-20">
+          <ShareCard
+            planName={plan.name}
+            tagline={plan.tagline}
+            url={`${SITE_URL}/quiz/${plan.slug}`}
+          />
         </section>
 
         {/* The ritual */}

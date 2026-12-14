@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
-import { Bag } from "@/components/ui/icons";
+import { Bag, Paw } from "@/components/ui/icons";
 
 /**
  * The add-to-cart control on a product page.
@@ -41,14 +41,34 @@ export function AddToCart({ slug, name }: { slug: string; name: string }) {
         type="button"
         onClick={handleAdd}
         disabled={busy}
-        className="inline-flex items-center justify-center gap-2.5 rounded-full bg-rose px-8 py-3.5 text-[14.5px] font-semibold text-white shadow-rose transition-[transform,opacity] duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+        className="press group inline-flex items-center justify-center gap-2.5 rounded-full bg-rose px-8 py-3.5 text-[14.5px] font-semibold text-white shadow-rose transition-[transform,opacity] duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <Bag size={18} strokeWidth={1.8} />
-        {busy ? "Adding…" : "Add to cart"}
+        {/* The bag becomes a paw once it is in the basket. A small thing, but
+            it is the moment the shop should feel pleased with you. */}
+        <span className="relative inline-flex size-[18px] items-center justify-center">
+          <Bag
+            size={18}
+            strokeWidth={1.8}
+            className={`absolute transition-[opacity,transform] duration-300 ${
+              added && !error ? "scale-75 opacity-0" : "scale-100 opacity-100"
+            }`}
+          />
+          <Paw
+            size={18}
+            strokeWidth={1.8}
+            className={`absolute transition-[opacity,transform] duration-300 ${
+              added && !error ? "scale-100 opacity-100" : "scale-50 opacity-0"
+            }`}
+          />
+        </span>
+        {busy ? "Adding\u2026" : added && !error ? "In your basket" : "Add to cart"}
       </button>
 
       {added && !error && (
-        <p aria-live="polite" className="text-[13.5px] text-body">
+        <p
+          aria-live="polite"
+          className="text-[13.5px] text-body motion-safe:animate-[fade-in_var(--duration-settle)_var(--ease-settle)]"
+        >
           Added to your basket.{" "}
           <Link href="/cart" className="font-semibold text-violet underline underline-offset-2">
             View basket

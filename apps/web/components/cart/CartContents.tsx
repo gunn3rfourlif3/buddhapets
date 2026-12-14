@@ -6,14 +6,30 @@ import { useCart } from "@/components/cart/CartProvider";
 import { Price } from "@/components/ui/Price";
 import { CurrencyNote } from "@/components/currency/CurrencySwitcher";
 import { Button } from "@/components/ui/Button";
-import { Bag, Shield } from "@/components/ui/icons";
+import { Shield } from "@/components/ui/icons";
+import { SleepingCat } from "@/components/ui/illustrations";
 import { CHECKOUT_URL, money } from "@/lib/store";
 
 function EmptyBasket() {
   return (
     <section className="mx-auto flex max-w-[820px] flex-col items-center gap-6 px-6 py-24 text-center">
-      <div className="flex size-16 items-center justify-center rounded-full bg-mist">
-        <Bag size={28} strokeWidth={1.6} className="text-violet" />
+      {/* An empty basket is a dead end on most shops. Here it is the one place
+          a sleeping cat is honestly on-message: nothing is happening, and
+          nothing needs to. The cat breathes; it does not beg for a click. */}
+      <div className="relative flex size-40 items-center justify-center rounded-full bg-mist">
+        <SleepingCat className="w-28 motion-safe:animate-[breathe_var(--duration-breathe)_var(--ease-breathe)_infinite]" />
+        <span
+          aria-hidden="true"
+          className="absolute -right-1 top-3 text-[22px] text-violet-mist motion-safe:animate-[drift_6s_ease-in-out_infinite]"
+        >
+          z
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute right-3 top-0 text-[15px] text-violet-mist/70 motion-safe:animate-[drift_6s_ease-in-out_1.4s_infinite]"
+        >
+          z
+        </span>
       </div>
       <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.15]">
         Your basket is <span className="accent">empty</span>
